@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tutorial: Publicar tu sitio con GitHub Pages</title>
+  <meta name="description" content="Guía paso a paso para subir páginas web a GitHub Pages usando un flujo simple. Incluye solución de problemas y recursos." />
+  <!-- Pico.css via CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/@picocss/pico@2/css/pico.min.css" />
+  <style>
+    :root { --pico-font-size: 16px; }
+    header.hero {
+      padding: 3rem 0 2rem;
+      text-align: center;
+    }
+    .steps counter-reset { counter-reset: step; }
+    .steps li {
+      list-style: none;
+      counter-increment: step;
+      margin: 0 0 1.25rem 0;
+      padding-left: 0.25rem;
+    }
+    .steps li::before {
+      content: counter(step);
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      margin-right: 0.5rem;
+      border-radius: 999px;
+      background: var(--pico-primary);
+      color: white;
+      font-weight: 700;
+    }
+    code, pre { font-size: 0.95rem; }
+    /* Estilo para mostrar snippets como texto literal */
+    pre code.norender {
+      white-space: pre;
+      display: block;
+    }
+    .tip { border-left: 4px solid var(--pico-primary); padding-left: 0.75rem; }
+    .warn { border-left: 4px solid var(--pico-contrast); padding-left: 0.75rem; }
+    .ok { border-left: 4px solid var(--pico-success); padding-left: 0.75rem; }
+    .social a { display: inline-flex; align-items: center; gap: .5rem; }
+    .kbd { border: 1px solid var(--pico-muted-border-color); padding: 0 .35rem; border-radius: .25rem; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    footer { margin-top: 3rem; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>Publica tu página web con GitHub Pages</h1>
+      <p>Guía rápida y clara para poner tu sitio HTML en línea gratis usando GitHub Pages.</p>
+      <p class="social">
+        Sigue más tutoriales en:
+        <a href="https://github.com/joseandoporinternet" target="_blank" rel="noopener">
+          <strong>GitHub: joseandoporinternet</strong>
+        </a>
+        ·
+        <a href="https://www.tiktok.com/@josodev" target="_blank" rel="noopener">
+          <strong>TikTok: @josodev</strong>
+        </a>
+      </p>
+    </header>
+
+    <section>
+      <h2>Requisitos</h2>
+      <ul>
+        <li>Una cuenta de GitHub (gratis).</li>
+        <li>Un proyecto estático (por ejemplo, un <code>index.html</code> y recursos como CSS/JS/Imágenes).</li>
+        <li>Opcional: Git instalado si prefieres trabajar desde tu PC.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Opciones de GitHub Pages</h2>
+      <details open>
+        <summary><strong>1) Publicar desde la rama <code>main</code> y carpeta raíz</strong> (la más simple)</summary>
+        <p class="ok">Sube tu archivo <code>index.html</code> a la raíz del repositorio y habilita GitHub Pages.</p>
+      </details>
+      <details>
+        <summary><strong>2) Publicar desde carpeta <code>docs/</code></strong></summary>
+        <p>Coloca tu sitio dentro de <code>docs/</code> y configura Pages para servir desde ahí.</p>
+      </details>
+      <details>
+        <summary><strong>3) Publicar con rama <code>gh-pages</code></strong></summary>
+        <p>Útil para automatizaciones o frameworks; crea y publica desde la rama <code>gh-pages</code>.</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Guía Rápida (método simple con rama main)</h2>
+      <ol class="steps">
+        <li>
+          <strong>Crea el repositorio</strong>
+          <ul>
+            <li>Entra a <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>.</li>
+            <li>Nombre sugerido: <code>mi-sitio</code>. Deja público si deseas que sea accesible.</li>
+            <li>Haz clic en <em>Create repository</em>.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Añade tu sitio</strong>
+          <details>
+            <summary>Opción A: Subir desde el navegador</summary>
+            <ol>
+              <li>En la página del repo, clic en <em>Add file</em> → <em>Upload files</em>.</li>
+              <li>Arrastra tu <code>index.html</code>, CSS, JS e imágenes.</li>
+              <li>Haz <em>Commit</em> a la rama <code>main</code>.</li>
+            </ol>
+          </details>
+          <details>
+            <summary>Opción B: Usando Git en tu PC</summary>
+            <pre><code>git clone https://github.com/USUARIO/mi-sitio.git
+cd mi-sitio
+# Copia dentro tus archivos (index.html, assets, etc.)
+git add .
+git commit -m "Publicar sitio inicial"
+git push origin main</code></pre>
+          </details>
+        </li>
+        <li>
+          <strong>Activa GitHub Pages</strong>
+          <ol>
+            <li>Ve a <em>Settings</em> → <em>Pages</em>.</li>
+            <li>En <em>Build and deployment</em> → <em>Source</em>, elige <code>Deploy from a branch</code>.</li>
+            <li>Branch: <code>main</code> y carpeta <code>/ (root)</code>. Guarda.</li>
+          </ol>
+          <p class="tip">GitHub construirá y te dará una URL del tipo: <code>https://<tu-usuario>.github.io/mi-sitio/</code></p>
+        </li>
+        <li>
+          <strong>Espera el deploy</strong>
+          <p>En 30s–2min debería estar arriba. Revisa la sección <em>Actions</em> o un banner en <em>Pages</em>.</p>
+        </li>
+        <li>
+          <strong>Visita tu sitio</strong>
+          <p>Abre la URL que te muestra Pages. ¡Listo!</p>
+        </li>
+      </ol>
+    </section>
+
+
+    <section>
+      <h2>Publicar desde carpeta docs/</h2>
+      <ol class="steps">
+        <li>Crea carpeta <code>docs/</code> en tu repo.</li>
+        <li>Mueve tu <code>index.html</code> y demás archivos dentro de <code>docs/</code>.</li>
+        <li>Haz commit y push.</li>
+        <li>En <em>Settings → Pages</em>, elige Branch: <code>main</code> y carpeta: <code>/docs</code>.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Publicar usando la rama gh-pages</h2>
+      <p class="tip">Recomendado cuando usas herramientas que generan archivos estáticos (por ejemplo, builds).</p>
+      <pre><code># Crea y cambia a gh-pages
+git checkout --orphan gh-pages
+git reset --hard
+# Copia solo archivos estáticos (index.html, assets, etc.)
+git add .
+git commit -m "Deploy inicial"
+git push origin gh-pages
+
+# En Settings → Pages: Source: Deploy from a branch, Branch: gh-pages, Folder: /(root)</code></pre>
+    </section>
+
+    <section>
+      <h2>Dominio personalizado (opcional)</h2>
+      <ol class="steps">
+        <li>En <em>Settings → Pages</em>, añade tu dominio (ej. <code>www.midominio.com</code>).</li>
+        <li>Apunta tu DNS con un CNAME a <code><tu-usuario>.github.io</code>.</li>
+        <li>GitHub creará un archivo <code>CNAME</code> y gestionará HTTPS.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Solución de problemas</h2>
+      <details>
+        <summary>No carga mi página</summary>
+        <ul>
+          <li>Verifica que exista <code>index.html</code> en la ruta que estés publicando.</li>
+          <li>Revisa <em>Settings → Pages</em> para confirmar la branch y carpeta.</li>
+          <li>Espera 2–5 minutos y refresca con <span class="kbd">Ctrl</span> + <span class="kbd">F5</span>.</li>
+          <li>Abre <em>Actions</em> para ver logs del deploy.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Recursos (CSS/JS) no cargan</summary>
+        <ul>
+          <li>Usa rutas relativas correctas (ej. <code>./styles.css</code>, <code>./assets/app.js</code>).</li>
+          <li>Respeta mayúsculas/minúsculas en nombres de archivo.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Quiero URL sin subcarpeta</summary>
+        <p>Usa un repositorio llamado <code><tu-usuario>.github.io</code>. Publicará en <code>https://<tu-usuario>.github.io/</code>.</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Checklist de publicación</h2>
+      <ul>
+        <li>[ ] Repo creado en GitHub</li>
+        <li>[ ] Archivos subidos (incluye <code>index.html</code>)</li>
+        <li>[ ] Configurado Pages (branch/carpeta correctos)</li>
+        <li>[ ] Esperar el deploy</li>
+        <li>[ ] Probar URL pública</li>
+        <li>[ ] Activar HTTPS/Custom domain (opcional)</li>
+      </ul>
+    </section>
+
+    <footer>
+      <hr />
+      <p>
+        Tutorial por
+        <a href="https://github.com/joseandoporinternet" target="_blank" rel="noopener">joseandoporinternet</a>
+        · Sígueme en
+        <a href="https://www.tiktok.com/@josodev" target="_blank" rel="noopener">@josodev</a>
+      </p>
+      <p>
+        Hecho con Pico.css via CDN.
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
